@@ -6,6 +6,7 @@
 
 /* Componentes */
 @import "./Controls.css";
+@import "./Reveal.css";
 @import "./Header.css";
 @import "./Navbar.css";
 @import "./About.css";

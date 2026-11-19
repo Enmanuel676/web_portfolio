@@ -1,5 +1,6 @@
 import Footer from "./Footer.jsx";
 import { useLanguage } from "../i18n/languageContext.js";
+import Reveal from "./Reveal.jsx";
 
 function Contact() {
   const { t } = useLanguage();
@@ -15,6 +16,7 @@ function Contact() {
         <p className="text muted">{t.contact.subtitle}</p>
       </header>
 
+      <Reveal variant="blur">
       <div className="grid-2">
         <article className="card card-pad">
           <h3 className="h3">{t.contact.emailTitle}</h3>
@@ -54,6 +56,7 @@ function Contact() {
           </div>
         </article>
       </div>
+      </Reveal>
 
       <Footer />
     </section>

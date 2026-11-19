@@ -1,0 +1,52 @@
+/* ===== Scroll reveal: una animación distinta por sección =====
+   El estado inicial vive aquí; `.is-visible` lo pone el componente Reveal
+   cuando la sección entra en el viewport (una sola vez). */
+
+.reveal {
+  opacity: 0;
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms ease;
+  will-change: opacity, transform;
+}
+
+/* home: sube desde abajo */
+.reveal-rise {
+  transform: translateY(32px);
+}
+
+/* about: entra desde la izquierda */
+.reveal-slide-right {
+  transform: translateX(-48px);
+}
+
+/* projects: aparece con zoom suave */
+.reveal-zoom {
+  transform: scale(0.94) translateY(16px);
+}
+
+/* skills: entra desde la derecha */
+.reveal-slide-left {
+  transform: translateX(48px);
+}
+
+/* contact: se enfoca desde un leve desenfoque */
+.reveal-blur {
+  filter: blur(8px);
+  transform: translateY(12px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

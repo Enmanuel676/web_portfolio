@@ -23,7 +23,7 @@ function App() {
 
       <div className="stamp">
         <div className="card stamp-card">
-          <div className="stamp-title">PORTFOLIO v1.6</div>
+          <div className="stamp-title">PORTFOLIO v1.7</div>
         </div>
       </div>
 
@@ -35,7 +35,7 @@ function App() {
         <Contact />
       </main>
 
-      <NavBar />
+      <NavBar theme={theme} navStyle={navStyle} />
     </>
   );
 }

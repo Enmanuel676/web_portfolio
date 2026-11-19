@@ -1,5 +1,6 @@
 import personPhoto from "../assets/images/img-02.webp";
 import { useLanguage } from "../i18n/languageContext.js";
+import Reveal from "./Reveal.jsx";
 
 const About = () => {
   const { t } = useLanguage();
@@ -14,6 +15,7 @@ const About = () => {
         <h2 className="h2">{t.about.title}</h2>
       </header>
 
+      <Reveal variant="slide-right">
       <div className="grid-2">
         <article className="card card-pad">
           <h3 className="h3 h3-about">{t.about.whoTitle}</h3>
@@ -49,6 +51,7 @@ const About = () => {
           </div>
         </article>
       </div>
+      </Reveal>
     </section>
   );
 };

@@ -173,6 +173,7 @@ export const translations = {
       subtitle:
         "“Go to the site” button + “!” button to see the goal, the tech stack and the explanation.",
       detailsAria: "Details of",
+      featured: "Featured",
     },
 
     skills: {

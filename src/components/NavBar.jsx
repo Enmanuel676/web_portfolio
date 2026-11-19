@@ -1,6 +1,8 @@
 import { useActiveSection } from "../hooks/useActiveSection.js";
+import { useNavbarBackdrop } from "../hooks/useNavbarBackdrop.js";
 import { useLanguage } from "../i18n/languageContext.js";
 import { scrollToSelector } from "../utils/smoothScroll.js";
+import { LiquidGlass } from "./liquidglass/LiquidGlass.tsx";
 
 const navItems = [
   {
@@ -33,40 +35,77 @@ const navItems = [
 
 const sectionSelectors = navItems.map((item) => item.target);
 
-function NavBar() {
+function NavBar({ theme = "light", navStyle = "glass" }) {
   const active = useActiveSection(sectionSelectors);
+  const backdrop = useNavbarBackdrop(navStyle === "glass", theme);
   const { t } = useLanguage();
 
+  const buttons = navItems.map((item) => {
+    const label = t.nav[item.key];
+    return (
+      <button
+        key={item.target}
+        className={`nav-item${active === item.target ? " active" : ""}`}
+        type="button"
+        title={label}
+        aria-label={label}
+        aria-current={active === item.target ? "true" : undefined}
+        onClick={() => scrollToSelector(item.target)}
+      >
+        <svg
+          className="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path d={item.path} />
+          {item.circle && <circle {...item.circle} />}
+        </svg>
+      </button>
+    );
+  });
+
+  // En modo sólido se conserva la píldora original; en modo glass el fondo
+  // lo pone el componente LiquidGlass nuevo.
+  if (navStyle === "solid") {
+    return (
+      <div className="nav-wrap">
+        <nav className="nav-pill" aria-label={t.nav.aria}>
+          {buttons}
+        </nav>
+      </div>
+    );
+  }
+
+  // El efecto liquid glass ya es el comportamiento por defecto de
+  // LiquidGlass: aquí solo se elige tono y forma de píldora, y se fija
+  // la barra abajo en el centro, como la navbar de bambu.
+  // Según el fondo real que haya detrás de la barra al hacer scroll:
+  // fondo oscuro -> iconos blancos y selección blanca; fondo claro ->
+  // iconos negros y selección negra. Sin medición aún, manda el tema.
+  const overDark = backdrop ? backdrop === "dark" : theme === "dark";
   return (
-    <div className="nav-wrap">
-      <nav className="nav-pill" aria-label={t.nav.aria}>
-        {navItems.map((item) => {
-          const label = t.nav[item.key];
-          return (
-            <button
-              key={item.target}
-              className={`nav-item${active === item.target ? " active" : ""}`}
-              type="button"
-              title={label}
-              aria-label={label}
-              aria-current={active === item.target ? "true" : undefined}
-              onClick={() => scrollToSelector(item.target)}
-            >
-              <svg
-                className="icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d={item.path} />
-                {item.circle && <circle {...item.circle} />}
-              </svg>
-            </button>
-          );
-        })}
-      </nav>
-    </div>
+    <LiquidGlass
+      as="nav"
+      className={`nav-liquid nav-over-${overDark ? "dark" : "light"}`}
+      aria-label={t.nav.aria}
+      tone={overDark ? "dark" : "light"}
+      tint={overDark ? 0.35 : 0}
+      blur={overDark ? 10 : 4}
+      blur={4}
+      radius={999}
+      style={{
+        position: "fixed",
+        left: "50%",
+        transform: "translateX(-50%)",
+        bottom: 14,
+        zIndex: 70,
+        maxWidth: "94vw",
+      }}
+    >
+      <div className="nav-dock-in">{buttons}</div>
+    </LiquidGlass>
   );
 }
 

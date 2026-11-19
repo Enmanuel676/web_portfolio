@@ -63,6 +63,88 @@ body.theme-dark.nav-glass .nav-pill {
   );
 }
 
+/* ===== Navbar con LiquidGlass (modo glass) =====
+   El efecto viene por defecto en el componente LiquidGlass (autónomo,
+   sin CSS). Aquí solo va el contenedor interno transparente de los
+   botones, como el .dock-in de bambu. */
+.nav-dock-in {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.nav-dock-in::-webkit-scrollbar {
+  display: none;
+}
+.nav-dock-in .nav-item {
+  position: relative;
+  z-index: 1;
+}
+
+/* Capas del LiquidGlass: el proyecto no usa Tailwind, así que aquí van las
+   equivalencias mínimas para que el vidrio (tinte + blur + refracción) pinte
+   detrás de los botones. Solo afecta a la navbar. */
+.nav-liquid {
+  position: fixed;
+  isolation: isolate;
+  overflow: hidden;
+}
+.nav-liquid > svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.nav-liquid > .absolute {
+  position: absolute;
+}
+.nav-liquid > .inset-0 {
+  inset: 0;
+}
+.nav-liquid > .-z-30 {
+  z-index: -30;
+}
+.nav-liquid > .-z-20 {
+  z-index: -20;
+}
+.nav-liquid > .-z-10 {
+  z-index: -10;
+}
+.nav-liquid > span {
+  transition: background-color 300ms ease;
+}
+
+/* ===== Navbar según el fondo que tiene detrás (solo modo glass) =====
+   nav-over-light: fondo claro detrás -> iconos negros, selección negra.
+   nav-over-dark: fondo oscuro detrás -> iconos blancos, selección blanca. */
+/* Sin velo blanco: en fondo claro se anula el brillo blanquecino del
+   vidrio y el cristal queda transparente (solo refracción + blur suave). */
+.nav-liquid.nav-over-light > span:last-of-type {
+  box-shadow: none;
+}
+.nav-liquid.nav-over-light .nav-item {
+  color: #0b0b0b;
+}
+.nav-liquid.nav-over-light .nav-item:hover,
+.nav-liquid.nav-over-light .nav-item.active {
+  background: #0b0b0b;
+  color: #ffffff;
+  border-color: #0b0b0b;
+}
+.nav-liquid.nav-over-dark .nav-item {
+  color: #ffffff;
+}
+.nav-liquid.nav-over-dark .nav-item:hover,
+.nav-liquid.nav-over-dark .nav-item.active {
+  background: #ffffff;
+  color: #0b0b0b;
+  border-color: #ffffff;
+}
+
 /* ===== Nav item ===== */
 .nav-item {
   border: 2px solid transparent;

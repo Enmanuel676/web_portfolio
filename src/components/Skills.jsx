@@ -1,4 +1,5 @@
 import { useLanguage } from "../i18n/languageContext.js";
+import Reveal from "./Reveal.jsx";
 
 // `key` apunta al título traducido; `items` sólo lleva nombres propios de
 // tecnologías, que no se traducen (salvo el paréntesis de Figma).
@@ -25,6 +26,7 @@ function Skills() {
         <h2 className="h2">{t.skills.title}</h2>
       </header>
 
+      <Reveal variant="slide-left">
       <div className="grid-3">
         {skillGroups.map((group) => (
           <article className="card card-pad" key={group.key}>
@@ -39,6 +41,7 @@ function Skills() {
           </article>
         ))}
       </div>
+      </Reveal>
     </section>
   );
 }

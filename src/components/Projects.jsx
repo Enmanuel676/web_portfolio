@@ -1,7 +1,44 @@
 import { useCallback, useState } from "react";
-import { projects } from "../data/projects.js";
+import { featuredProject, projects } from "../data/projects.js";
 import { useLanguage } from "../i18n/languageContext.js";
 import ProjectModal from "./ProjectModal.jsx";
+import Reveal from "./Reveal.jsx";
+
+function ProjectCard({ project, featured, lang, detailsLabel, onOpen }) {
+  return (
+    <article className={featured ? "card project-card project-featured" : "card project-card"}>
+      {project.image && (
+        <div className={featured ? "project-media project-media-featured" : "project-media"}>
+          <img src={project.image} alt={project.imageAlt} />
+          <span className={featured ? "badge badge-featured" : "badge"}>{project.badge}</span>
+        </div>
+      )}
+      <div className={featured ? "project-body project-body-featured" : "project-body"}>
+        <div className={featured ? "project-name project-name-featured" : "project-name"}>
+          {project.name}
+        </div>
+        <div className="project-actions">
+          <a
+            className="btn btn-ghost project-btn"
+            href={project.link}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {project.text[lang].linkLabel}
+          </a>
+          <button
+            className="btn btn-ghost btn-icon"
+            type="button"
+            onClick={() => onOpen(project)}
+            aria-label={`${detailsLabel} ${project.name}`}
+          >
+            !
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 function Projects() {
   const [openProject, setOpenProject] = useState(null);
@@ -19,37 +56,27 @@ function Projects() {
         <p className="text muted">{t.projects.subtitle}</p>
       </header>
 
-      <div className="projects-grid">
-        {projects.map((project) => (
-          <article className="card project-card" key={project.id}>
-            <div className="project-media">
-              <img src={project.image} alt={project.imageAlt} />
-              <span className="badge">{project.badge}</span>
-            </div>
-            <div className="project-body">
-              <div className="project-name">{project.name}</div>
-              <div className="project-actions">
-                <a
-                  className="btn btn-ghost project-btn"
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {project.text[lang].linkLabel}
-                </a>
-                <button
-                  className="btn btn-ghost btn-icon"
-                  type="button"
-                  onClick={() => setOpenProject(project)}
-                  aria-label={`${t.projects.detailsAria} ${project.name}`}
-                >
-                  !
-                </button>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <Reveal variant="zoom">
+        <ProjectCard
+          project={featuredProject}
+          featured
+          lang={lang}
+          detailsLabel={t.projects.detailsAria}
+          onOpen={setOpenProject}
+        />
+
+        <div className="projects-grid projects-grid-rest">
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              lang={lang}
+              detailsLabel={t.projects.detailsAria}
+              onOpen={setOpenProject}
+            />
+          ))}
+        </div>
+      </Reveal>
 
       <ProjectModal project={openProject} onClose={closeModal} />
     </section>

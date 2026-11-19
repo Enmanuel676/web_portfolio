@@ -1,13 +1,76 @@
-import projectAroundReact from "../assets/images/img-04.webp";
 import projectPatria from "../assets/images/img-05.webp";
-import projectEspresso from "../assets/images/img-06.webp";
-import projectBackend from "../assets/images/img-07.webp";
 import losPinos from "../assets/images/img-01.webp";
 import projectAroundFullstack from "../assets/images/img-03.webp";
+import projectLaMar from "../assets/images/project-la_mar.webp";
 
 // Lo que no cambia con el idioma (id, imagen, enlaces, stack) vive en la raíz
 // del objeto. Lo que sí cambia va en `text.es` / `text.en`.
+export const featuredProject = {
+  id: "modal-la-mar-joyeria",
+  name: "La Mar Joyería",
+  badge: "Full Stack",
+  image: projectLaMar,
+  imageAlt: "La Mar Joyería",
+  link: "https://lamarjoyeria.com",
+  modalLink: "https://admin.lamarjoyeria.com",
+  tech: [
+    "React.js",
+    "JavaScript",
+    "CSS",
+    "Express.js",
+    "Node.js",
+    "MongoDB",
+    "Mongoose",
+    "Google Cloud",
+    "Nginx",
+    "PM2",
+    "Certbot",
+  ],
+  text: {
+    es: {
+      linkLabel: "Ir a la página ↗",
+      modalLinkLabel: "Ver panel de administración ↗",
+      objective:
+        "Sitio web full stack para una joyería familiar, con un catálogo público y una aplicación independiente para administrar los artículos.",
+      how: "Interfaz en React con diseño responsivo y adaptativo, animaciones al desplazarse e imágenes optimizadas para reducir los tiempos de carga en conexiones lentas. El panel permite crear, editar y eliminar artículos, así como recuperarlos de la papelera durante 30 días.",
+    },
+    en: {
+      linkLabel: "Go to the site ↗",
+      modalLinkLabel: "View admin dashboard ↗",
+      objective:
+        "Full-stack website for a family-owned jewelry business, with a public catalog and a separate application for managing items.",
+      how: "React interface with responsive and adaptive layouts, scroll animations, and optimized images to reduce load times on slow connections. The dashboard lets administrators create, edit, and delete items, and restore deleted items from the trash within 30 days.",
+    },
+  },
+};
+
 export const projects = [
+  {
+    id: "modal-lospinos",
+    name: "Los Pinos",
+    badge: "CSS",
+    image: losPinos,
+    imageAlt: "Los Pinos",
+    link: "https://lospinoshlg.com",
+    modalLink: "https://github.com/Enmanuel676/los-pinos_web_project.git",
+    tech: ["HTML", "CSS", "JavaScript", "Express.js", "Node.js", "Git"],
+    text: {
+      es: {
+        linkLabel: "Ir a la página ↗",
+        modalLinkLabel: "Ver código ↗",
+        objective:
+          "Sitio Web para promoción de Motel donde Los Pinos y la Naturaleza son los protagonistas",
+        how: "Enlaces y Popups intuitivos. Interfaz minimalista y simple para una mejor experiencia de usuario. Acompañado de un diseño web responsivo, adaptado a la mayor cantidad de dispositivos. Este se encuentra alojado en Vercel bajo un dominio personalizado .com",
+      },
+      en: {
+        linkLabel: "Go to the site ↗",
+        modalLinkLabel: "View code ↗",
+        objective:
+          "Promotional website for a motel where the pines and nature take the lead",
+        how: "Intuitive links and popups. A minimalist, simple interface for a better user experience, together with a responsive design adapted to as many devices as possible. It is hosted on Vercel under a custom .com domain.",
+      },
+    },
+  },
   {
     id: "modal-around-fullstack",
     name: "Around the USA full stack",
@@ -47,31 +110,6 @@ export const projects = [
     },
   },
   {
-    id: "modal-weather",
-    name: "Around The U.S",
-    badge: "React",
-    image: projectAroundReact,
-    imageAlt: "Around The U.S",
-    link: "https://enmanuel676.github.io/web_project_around_react/",
-    tech: ["React", "API", "CSS", "HTML", "Vite"],
-    text: {
-      es: {
-        linkLabel: "Ir a la página ↗",
-        modalLinkLabel: "Ver Página ↗",
-        objective:
-          "Demostración de perfil de red social, publicaciones añadidas y una UI limpia",
-        how: "Fetch + loading/post + componentes reutilizables.",
-      },
-      en: {
-        linkLabel: "Go to the site ↗",
-        modalLinkLabel: "View site ↗",
-        objective:
-          "Social network profile demo, with added posts and a clean UI",
-        how: "Fetch + loading/post + reusable components.",
-      },
-    },
-  },
-  {
     id: "modal-task",
     name: "De Patria a Patria",
     badge: "CSS",
@@ -93,82 +131,6 @@ export const projects = [
         objective:
           "Art and history gallery of the cities where classmates from the TripleTen (Practicum) academy live",
         how: "Responsive UI + persistence + minimalist UX.",
-      },
-    },
-  },
-  {
-    id: "modal-shop",
-    name: "Triple Espresso",
-    badge: "CSS",
-    image: projectEspresso,
-    imageAlt: "Triple Espresso",
-    link: "https://enmanuel676.github.io/web_project_3/",
-    tech: ["HTML", "CSS"],
-    text: {
-      es: {
-        linkLabel: "Ir a la página ↗",
-        modalLinkLabel: "Ver Página ↗",
-        objective:
-          "Cafetería especializada en granos de cafe certificados y tostados localmente",
-        how: "Enlaces Externos + formulario + UI Limpia",
-      },
-      en: {
-        linkLabel: "Go to the site ↗",
-        modalLinkLabel: "View site ↗",
-        objective:
-          "Coffee shop specialized in certified, locally roasted coffee beans",
-        how: "External links + form + clean UI.",
-      },
-    },
-  },
-  {
-    id: "modal-backend",
-    name: "Backend API",
-    badge: "Express.js",
-    image: projectBackend,
-    imageAlt: "Backend API",
-    link: "https://github.com/Enmanuel676/web_project_around_express.git",
-    tech: ["Node.js", "Express.js", "API REST", "Postman"],
-    text: {
-      es: {
-        linkLabel: "Ver código ↗",
-        modalLinkLabel: "Ver código ↗",
-        objective:
-          "API básica para consultar y entregar datos de usuarios desde una base de datos mediante el navegador o Postman.",
-        how: "Rutas con Express + búsqueda por endpoints + respuestas JSON para consumir datos de usuarios.",
-      },
-      en: {
-        linkLabel: "View code ↗",
-        modalLinkLabel: "View code ↗",
-        objective:
-          "Basic API to query and serve user data from a database through the browser or Postman.",
-        how: "Express routes + lookup by endpoint + JSON responses to consume user data.",
-      },
-    },
-  },
-  {
-    id: "modal-lospinos",
-    name: "Los Pinos",
-    badge: "CSS",
-    image: losPinos,
-    imageAlt: "Los Pinos",
-    link: "https://lospinoshlg.com",
-    modalLink: "https://github.com/Enmanuel676/los-pinos_web_project.git",
-    tech: ["HTML", "CSS", "JavaScript", "Express.js", "Node.js", "Git"],
-    text: {
-      es: {
-        linkLabel: "Ir a la página ↗",
-        modalLinkLabel: "Ver código ↗",
-        objective:
-          "Sitio Web para promoción de Motel donde Los Pinos y la Naturaleza son los protagonistas",
-        how: "Enlaces y Popups intuitivos. Interfaz minimalista y simple para una mejor experiencia de usuario. Acompañado de un diseño web responsivo, adaptado a la mayor cantidad de dispositivos. Este se encuentra alojado en Vercel bajo un dominio personalizado .com",
-      },
-      en: {
-        linkLabel: "Go to the site ↗",
-        modalLinkLabel: "View code ↗",
-        objective:
-          "Promotional website for a motel where the pines and nature take the lead",
-        how: "Intuitive links and popups. A minimalist, simple interface for a better user experience, together with a responsive design adapted to as many devices as possible. It is hosted on Vercel under a custom .com domain.",
       },
     },
   },

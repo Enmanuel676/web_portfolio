@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n/languageContext.js";
 import { scrollToSelector } from "../utils/smoothScroll.js";
+import Reveal from "./Reveal.jsx";
 
 const stack = [
   "Express.js 101",
@@ -18,7 +19,8 @@ function Header() {
 
   return (
     <section id="home" className="section">
-      <div className="grid-hero">
+      <Reveal variant="rise">
+        <div className="grid-hero">
         <article className="card card-pad">
           <h1 className="h1">Enmanuel Hurtado</h1>
           <p className="subhead">{t.header.subhead}</p>
@@ -80,7 +82,8 @@ function Header() {
             </div>
           </div>
         </article>
-      </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
