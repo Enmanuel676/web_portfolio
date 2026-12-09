@@ -1,15 +1,260 @@
-/* ===== hero actions responsive ===== */
+/* ===== Hero (réplica de la referencia): centro + 4 proyectos =====
+   El hero se sale del .container (980px) para ocupar casi todo el
+   viewport, como en la foto, y vuelve a su ancho en pantallas chicas. */
+.hero {
+  position: relative;
+  /* En móvil no hay breakout: ocupa el 100% del contenedor, sin
+     100vw ni translate, para no generar scroll horizontal. */
+  width: 100%;
+  /* Pantalla completa exclusiva: el .container aporta 40px arriba,
+     así que el hero ocupa el resto del viewport y ninguna otra
+     sección se asoma, sea cual sea el ancho o el alto de la vista. */
+  min-height: calc(100vh - 40px);
+  min-height: calc(100svh - 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 64px 0 48px;
+}
+.hero > .reveal {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.hero-layout {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "center"
+    "tl"
+    "tr"
+    "bl"
+    "br";
+  align-items: center;
+}
+
+/* ===== Centro ===== */
+.hero-center {
+  grid-area: center;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(44px, 12vw, 96px);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+.hero-subhead {
+  margin: 20px 0 0;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.25;
+  font-weight: 900;
+}
+.hero-intro {
+  margin: 14px auto 0;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 500px;
+}
+.hero-note {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--border);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+/* ===== Acciones ===== */
 .hero-actions {
-  margin-top: 18px;
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  justify-content: center;
 }
-@media (max-width: 360px) {
+
+/* ===== Tarjetas de proyecto inclinadas ===== */
+.hero-card {
+  --tilt: 0deg;
+  display: block;
+  background: var(--card);
+  border: 2px solid var(--border);
+  box-shadow: 6px 6px 0 0 var(--shadow);
+  padding: 8px;
+  color: var(--text);
+  text-decoration: none;
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto;
+  transform: rotate(var(--tilt));
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  animation: hero-float 4.8s ease-in-out infinite alternate;
+}
+.hero-card--tl {
+  grid-area: tl;
+  --tilt: -2deg;
+}
+.hero-card--tr {
+  grid-area: tr;
+  --tilt: 1.6deg;
+  animation-delay: -1.5s;
+}
+.hero-card--bl {
+  grid-area: bl;
+  --tilt: -1.6deg;
+  animation-delay: -3s;
+}
+.hero-card--br {
+  grid-area: br;
+  --tilt: 2deg;
+  animation-delay: -4.5s;
+}
+@keyframes hero-float {
+  from {
+    transform: rotate(var(--tilt)) translateY(0);
+  }
+  to {
+    transform: rotate(calc(var(--tilt) + 1deg)) translateY(-16px);
+  }
+}
+.hero-card:hover {
+  animation: none;
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 9px 9px 0 0 var(--shadow);
+}
+.hero-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hero-card-label {
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0 0 var(--shadow);
+  background: var(--card);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.hero-card-arrow {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  padding-top: 3px;
+}
+.hero-card-media {
+  display: block;
+  position: relative;
+  margin-top: 10px;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--bg);
+}
+.hero-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* ===== Bajo 1100px: sin tarjetas, sólo el centro ===== */
+@media (max-width: 1099px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "center";
+  }
+  .hero-card {
+    display: none;
+  }
+}
+
+/* ===== Desktop: breakout a pantalla completa y tarjetas flotantes ===== */
+@media (min-width: 1100px) {
+  .hero {
+    width: min(1360px, calc(100vw - 32px));
+    margin-left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 56px 0 48px;
+  }
+  .hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-center {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-card {
+    position: absolute;
+    z-index: 2;
+    width: clamp(258px, 22.2vw, 306px);
+    max-width: none;
+    margin: 0;
+  }
+  .hero-card--tl {
+    top: clamp(-56px, -10vh, -40px);
+    left: clamp(8px, 3vw, 48px);
+  }
+  .hero-card--tr {
+    top: clamp(-56px, -10vh, -40px);
+    right: clamp(8px, 3vw, 48px);
+  }
+  .hero-card--bl {
+    bottom: clamp(-56px, -10vh, -40px);
+    left: clamp(8px, 3vw, 48px);
+  }
+  .hero-card--br {
+    bottom: clamp(-56px, -10vh, -40px);
+    right: clamp(8px, 3vw, 48px);
+  }
+}
+
+@media (max-width: 699px) {
   .hero-actions {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
   .hero-actions .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card {
+    transition: none;
+    animation: none;
+  }
+  .hero-card:hover {
+    transform: none;
+  }
+  .hero-card--tl,
+  .hero-card--tr,
+  .hero-card--bl,
+  .hero-card--br {
+    transform: none;
   }
 }

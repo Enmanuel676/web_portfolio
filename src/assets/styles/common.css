@@ -12,16 +12,6 @@
   margin-top: 56px;
 }
 
-.grid-hero {
-  display: grid;
-  gap: 18px;
-}
-@media (min-width: 900px) {
-  .grid-hero {
-    grid-template-columns: 1.1fr 0.9fr;
-  }
-}
-
 .grid-2 {
   display: grid;
   gap: 18px;
@@ -29,6 +19,7 @@
 @media (min-width: 900px) {
   .grid-2 {
     grid-template-columns: 1fr 1fr;
+    
   }
 }
 
@@ -51,13 +42,13 @@
 .card-pad {
   padding: 24px;
 }
-.card-pad-loking-for {
-  height: 60%;
+.about-side {
+  display: grid;
+  gap: 18px;
+  align-content: start;
 }
-@media (max-width: 900px) {
-  .card-pad-loking-for {
-    height: 100%;
-  }
+.card-pad-loking-for {
+  height: auto;
 }
 
 .kicker {
