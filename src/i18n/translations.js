@@ -72,6 +72,7 @@ export const translations = {
       subtitle:
         "Botón “Ir a la página” + botón “!” para ver objetivo, tecnologías y explicación.",
       detailsAria: "Detalles de",
+      siteUnavailable: "Sitio no disponible por ahora",
     },
 
     skills: {
@@ -173,6 +174,7 @@ export const translations = {
       subtitle:
         "“Go to the site” button + “!” button to see the goal, the tech stack and the explanation.",
       detailsAria: "Details of",
+      siteUnavailable: "Site temporarily unavailable",
       featured: "Featured",
     },
 

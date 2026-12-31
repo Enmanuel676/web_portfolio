@@ -4,13 +4,16 @@ import { useLanguage } from "../i18n/languageContext.js";
 import ProjectModal from "./ProjectModal.jsx";
 import Reveal from "./Reveal.jsx";
 
-function ProjectCard({ project, featured, lang, detailsLabel, onOpen }) {
+function ProjectCard({ project, featured, lang, labels, onOpen }) {
   return (
     <article className={featured ? "card project-card project-featured" : "card project-card"}>
       {project.image && (
         <div className={featured ? "project-media project-media-featured" : "project-media"}>
           <img src={project.image} alt={project.imageAlt} />
           <span className={featured ? "badge badge-featured" : "badge"}>{project.badge}</span>
+          {project.siteUnavailable && (
+            <span className="project-status-ribbon">{labels.siteUnavailable}</span>
+          )}
         </div>
       )}
       <div className={featured ? "project-body project-body-featured" : "project-body"}>
@@ -18,19 +21,21 @@ function ProjectCard({ project, featured, lang, detailsLabel, onOpen }) {
           {project.name}
         </div>
         <div className="project-actions">
-          <a
-            className="btn btn-ghost project-btn"
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {project.text[lang].linkLabel}
-          </a>
+          {!project.siteUnavailable && (
+            <a
+              className="btn btn-ghost project-btn"
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {project.text[lang].linkLabel}
+            </a>
+          )}
           <button
             className="btn btn-ghost btn-icon"
             type="button"
             onClick={() => onOpen(project)}
-            aria-label={`${detailsLabel} ${project.name}`}
+            aria-label={`${labels.detailsAria} ${project.name}`}
           >
             !
           </button>
@@ -61,7 +66,7 @@ function Projects() {
           project={featuredProject}
           featured
           lang={lang}
-          detailsLabel={t.projects.detailsAria}
+          labels={t.projects}
           onOpen={setOpenProject}
         />
 
@@ -71,7 +76,7 @@ function Projects() {
               key={project.id}
               project={project}
               lang={lang}
-              detailsLabel={t.projects.detailsAria}
+              labels={t.projects}
               onOpen={setOpenProject}
             />
           ))}

@@ -12,7 +12,7 @@ export const featuredProject = {
   image: projectLaMar,
   imageAlt: "La Mar Joyería",
   link: "https://lamarjoyeria.com",
-  modalLink: "https://admin.lamarjoyeria.com",
+  siteUnavailable: true,
   tech: [
     "React.js",
     "JavaScript",
@@ -29,14 +29,12 @@ export const featuredProject = {
   text: {
     es: {
       linkLabel: "Ir a la página ↗",
-      modalLinkLabel: "Ver panel de administración ↗",
       objective:
         "Sitio web full stack para una joyería familiar, con un catálogo público y una aplicación independiente para administrar los artículos.",
       how: "Interfaz en React con diseño responsivo y adaptativo, animaciones al desplazarse e imágenes optimizadas para reducir los tiempos de carga en conexiones lentas. El panel permite crear, editar y eliminar artículos, así como recuperarlos de la papelera durante 30 días.",
     },
     en: {
       linkLabel: "Go to the site ↗",
-      modalLinkLabel: "View admin dashboard ↗",
       objective:
         "Full-stack website for a family-owned jewelry business, with a public catalog and a separate application for managing items.",
       how: "React interface with responsive and adaptive layouts, scroll animations, and optimized images to reduce load times on slow connections. The dashboard lets administrators create, edit, and delete items, and restore deleted items from the trash within 30 days.",
@@ -78,6 +76,7 @@ export const projects = [
     image: projectAroundFullstack,
     imageAlt: "Around the USA full stack",
     link: "https://projectaround20.chickenkiller.com/signin",
+    siteUnavailable: true,
     modalLink: "https://github.com/Enmanuel676/web_project_around_auth.git",
     tech: [
       "React",

@@ -61,3 +61,6 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+.modal-actions > button:only-child {
+  margin-inline-start: auto;
+}

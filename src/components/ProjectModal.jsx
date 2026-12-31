@@ -74,14 +74,16 @@ function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="modal-actions">
-          <a
-            className="btn btn-primary"
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {text.modalLinkLabel}
-          </a>
+          {text.modalLinkLabel && (
+            <a
+              className="btn btn-primary"
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {text.modalLinkLabel}
+            </a>
+          )}
           <button className="btn btn-ghost" type="button" onClick={onClose}>
             {t.modal.close}
           </button>

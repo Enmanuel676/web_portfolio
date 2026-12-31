@@ -40,6 +40,22 @@
   font-size: 12px;
   font-weight: 900;
 }
+.project-status-ribbon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112%;
+  padding: 8px;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  border-block: 2px solid var(--card);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
 .project-body {
   padding: 16px;
 }
