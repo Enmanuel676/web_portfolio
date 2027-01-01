@@ -7,7 +7,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer-row">
-        <div className="kicker muted">© 2026 Enmanuel</div>
+        <div className="kicker muted">© 2027 Enmanuel</div>
         <button
           className="btn btn-ghost"
           type="button"
